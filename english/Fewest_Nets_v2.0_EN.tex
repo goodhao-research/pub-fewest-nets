@@ -1,0 +1,239 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=14pt,headsep=14pt,footskip=26pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal]{hyperref}
+\definecolor{navy}{HTML}{1F3A6B}
+\definecolor{teal}{HTML}{135A5D}
+\hypersetup{pdftitle={An F/274 lower bound for edge unfoldings of convex polyhedra},pdfauthor={Cyril Regner}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.26}
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{navy}\rmfamily\footnotesize\bfseries DISCRETE GEOMETRY \quad / \quad FEWEST NETS}
+\fancyhead[R]{\rmfamily\footnotesize v2.0 \quad 17 December 2026}
+\fancyfoot[L]{\color{navy}\rmfamily\footnotesize Cyril Regner}
+\fancyfoot[C]{\rmfamily\footnotesize Goodhao Research \quad Preprint}
+\fancyfoot[R]{\rmfamily\footnotesize \thepage\ / 8}
+\renewcommand{\footrulewidth}{0.4pt}
+\begin{document}
+\fontsize{10.6}{12.2}\selectfont
+
+
+\begin{center}\Large\bfseries\color{navy}An $F/274$ lower bound for edge unfoldings of convex polyhedra\end{center}
+
+\begin{center}\vspace{-8pt}\large Cyril Regner, Goodhao Research\end{center}
+
+\par\medskip{\large\bfseries\color{navy}Abstract\par}
+
+{\color{teal}\bfseries For every integer $m\ge1$ we construct a rational convex polyhedron with $F=548m^2$ triangular faces. Cutting along its edges requires at least $F/274$ connected pieces to lay the surface flat without overlap. This improves the coefficient $12/4393$ obtained by applying Euler's formula to Akopyan's vertex bound. We cover a perturbed tetrahedral grid entirely with copies of Barish's robust cap. Even with a small fixed height parameter, arbitrarily small grid perturbations can destroy support.\par}
+
+\par\medskip{\large\bfseries\color{navy}1\quad The fewest nets problem\par}
+
+O'Rourke's Fewest Nets problem [1] (Problem 22.1 in [2]) asks for bounds in terms of faces or vertices. Let $p(P)$ be the fewest pieces into which the surface of a convex polyhedron $P$ can be cut along its original edges and laid flat. Each face stays whole and is mapped isometrically to the plane. A piece is connected by chains of shared edges whose endpoints coincide in the two incident layouts. Face interiors in a piece must be disjoint. Different pieces are independent.
+
+Boundary contacts are allowed. A point contact alone is not a hinge. This relaxation admits all conventional simple polygon nets, so a lower bound also applies to the original problem. Write $F(P)$ for the number of faces and $K(n)$ for the largest $p(P)$ among simplicial convex three-polytopes with $F(P)\le n$, taking zero for an empty class.
+
+\textbf{Theorem 1.} \emph{For every integer $m\ge 1$ there exists a rational simplicial convex three-polytope $P_m$ satisfying}
+
+\[F(P_m)=548m^2, \qquad p(P_m)\ge 2m^2=F(P_m)/274.\]
+
+Consequently $K(n)=\Theta(n)$ and $\liminf_{n\to\infty} K(n)/n\ge 1/274$. We do not determine the optimal coefficient or the exact minimum for these examples.
+
+\par\medskip{\large\bfseries\color{navy}Where the factor 274 comes from\par}
+
+Each cap has 137 faces and must split at least once. The $4m^2$ caps cover the entire surface. Their $6m^2$ common boundary edges can join at most that many pairs of components. Even after all possible joins, at least half as many pieces as caps remain.
+
+\[p\ge 2\cdot 4m^2-6m^2=2m^2,\qquad F=137\cdot 4m^2.\]
+
+\newpage
+{\Large\bfseries\color{navy}Comparison with the Anti-Dürer theorem\par}\smallskip
+
+\par\medskip{\large\bfseries\color{navy}From vertices to faces\par}
+
+Akopyan [6] proved Dolbilin's Anti-Dürer conjecture in quantitative form. For every integer $r\ge1$, his theorem with target $24r$ supplies a rational convex polyhedron $Q_r$ with
+
+\[V(Q_r)\le 4393r+1,\qquad p(Q_r)\ge 24r+1.\]
+
+The pieces in [6] use the same whole faces, edge connections and disjoint interiors. Empty labels in our formalization can be deleted. The comparison uses actual facets throughout, so there is no need to triangulate any polygonal face of $Q_r$.
+
+For a convex three-polytope, Euler's identity $V-E+F=2$ and the incidence count $3F\le2E$ give $F\le2V-4$. Consequently
+
+\[F(Q_r)\le8786r-2,\qquad p(Q_r)>(12/4393)F(Q_r).\]
+
+Let $A(n)$ be the analogue of $K(n)$ allowing all convex three-polytopes. For $n\ge8784$ take $r$ to be the integer part of $(n+2)/8786$. Then $A(n)\ge24r+1$ and $\liminf_{n\to\infty} A(n)/n\ge12/4393$. Thus [6] already implies linear growth for Problem 22.1.
+
+\par\medskip{\large\bfseries\color{navy}A larger guaranteed coefficient\par}
+
+Our examples have only triangular faces, and $A(n)\ge K(n)$. Theorem 1 improves the preceding coefficient for $A(n)$ by the factor
+
+\[(1/274)/(12/4393)=4393/3288.\]
+
+This is a 33.6 percent increase over the direct Euler conversion. For example, under a budget of 8,784 faces, [6] with $r=1$ guarantees at least 25 pieces. Our $m=4$ gives 8,768 faces and at least 32 pieces. These are lower bounds. Either minimum may be higher.
+
+\par\medskip{\large\bfseries\color{navy}Earlier work and chronology\par}
+
+Pinciu [3] gave upper bounds. Demaine, Demaine and Eppstein [4, Theorem 5.1] already forced $2m^2$ pieces from $4m^2$ patches on a tetrahedral grid. Their surfaces are topologically convex but geometrically nonconvex. Here every patch satisfies Barish's metric conditions [5] and every triangle remains a facet of one convex polyhedron.
+
+{\small\itshape The author's private archive dates the stereographic proof of Proposition 4 to 7 December 2026. It gives $p\ge F/275$ with a lower ratio tending to $1/274$. The tetrahedral proof giving $p\ge F/274$ for every member of its own family dates to 17 December 2026. The private record establishes no claim of first publication.\par}
+
+\newpage
+{\Large\bfseries\color{navy}Counting the necessary pieces\par}\smallskip
+
+\par\medskip{\large\bfseries\color{navy}2\quad A local obstruction and a global count\par}
+
+A cap is a triangulated patch with a triangular boundary. Call it obstructed if its faces cannot form one piece in the sense of Section 1. We use the following input from Barish [5]. It concerns the cap alone, without any attachment to the rest of the solid.
+
+\textbf{Cap input [5].} \emph{The rational template has three rim vertices at the origin and the first two coordinate unit vectors, 68 other vertices projecting strictly inside the rim, and 137 triangular faces. Its faces have strict supporting normals with positive third component. Under a placement $z\mapsto O+Lz$ with columns $a,b,c$ and positive determinant, it is obstructed whenever some $\sigma>0$ satisfies}
+
+\[\max\{\,|\|a\|^2-\sigma^2|,\,|\|b\|^2-\sigma^2|,\,|a\cdot b|\,\}\le 2^{-80}\sigma^2,\qquad \|c\|\le 2^{-65536}\sigma.\]
+
+The finite data are [5, Coordinates]. A connected development gives a forest rooted on the rim. Barish's robust certificate supplies an overlap witness for each such forest. His geometric implication then forces overlapping interiors. This is the only local impossibility result needed here.
+
+\textbf{Lemma 2.} \emph{Suppose $C$ obstructed caps have disjoint face sets on a triangulated convex polytope. All edges joining distinct regions belong to a set of at most $E$ edges. The remaining faces, if any, form one additional region. Put $r=1$ if this region is nonempty and $r=0$ otherwise. Then any unfolding into $p$ pieces satisfies}
+
+\[2C+r\le p+E.\]
+
+Proof. Make a graph on faces, joining hinged faces belonging to the same piece. There are at most $p$ components because each nonempty piece is connected. Delete every connection crossing regions. Each geometric edge has at most two incident faces, so at most $E$ deletions are needed. Each deletion increases the component count by at most one. Each cap now has at least two components, since one component would give a forbidden net of the cap. The remaining region contributes at least $r$.
+
+Barish [5] uses component counting for the one-piece obstruction. Akopyan [6, PROOF.md, \S{}5] uses the case with an exterior region. In our tetrahedral construction the caps account for every face, so $r=0$.
+
+\par\medskip{\large\bfseries\color{navy}Why triangular boundaries matter\par}
+
+If the caps cover the surface and every boundary edge is shared with another cap, double counting gives $2E\le 3C$ for the set of distinct boundary edges. Hence $p\ge C/2$. The remaining task is to realize $4m^2$ such caps at once, with all $137$ faces of each cap genuine facets of a single convex hull.
+
+\newpage
+{\Large\bfseries\color{navy}A rational tetrahedral grid\par}\smallskip
+
+\par\medskip{\large\bfseries\color{navy}3\quad Strict separation of the small triangles\par}
+
+Fix $m\ge1$ and $t=2^{-50}$. Use nonnegative integer weights $p=(w,x,y,z)$ summing to $m$, with at least one zero. For a small positive rational $h$ set
+
+\[R(p)=(w-x,\,y-z,\,t(w+x-y-z)),\qquad Y_h(p)=R(p)/(1+h\|p\|^2).\]
+
+At $h=0$ this is a triangular grid on each face of the tetrahedron with vertices $m(\pm1,0,t)$ and $m(0,\pm1,-t)$. The same weight always gives the same point on a seam. To treat each face as $w=0$, permute the coordinates by the identity or by one of the three products of disjoint transpositions. On $R(p)$ these act by rotations.
+
+Write $X=(x,y,z)$. In this chart each little triangle consists of the three weights $(0,u+s e_i)$ for $i=1,2,3$, where $s=\pm1$, $\sum u_i=m-s$, and $u$ is integral. Require $u_i\ge0$ for $s=1$ and $u_i\ge1$ for $s=-1$. The two counts are $m(m+1)/2$ and $m(m-1)/2$. The sets of three corners distinguish the triangles.
+
+Across the edge opposite $i$ the neighbour has sign $-s$ and centre $u+s(e_j+e_k)$ for the other indices $j,k$. The exception $u_i=0$ puts the edge on the original tetrahedron seam, where the adjacent original face supplies its matching segment. Thus the $4m^2$ triangles have a neighbour on every edge.
+
+\par\medskip{\large\bfseries\color{navy}A supporting functional\par}
+
+Put $d=1+h(1-\|u\|^2)>0$ by choosing $h$ sufficiently small. Define a linear functional by $\ell(R(p))=\sum_i (d+2hm u_i)(X_i-w)$. This is well defined because the kernel of $R$ is spanned by $(1,1,1,1)$. Expansion gives
+
+\[m(1+h\|p\|^2)-\ell(R(p))=4wd+hm(w^2+\|X-u\|^2-1+2w\sum_i u_i).\]
+
+For $w>0$ the right side is positive since $w$ is integral. For $w=0$, the entries of $X-u$ sum to $s$. Its squared norm is at least one, with equality only at the three stated corners. Hence $\ell(Y_h(p))=m$ precisely there and is smaller everywhere else.
+
+For corners $O,U,V$ in index order $1,2,3$ set $a=U-O$, $b=V-O$, $n=a\times b$. Before radial scaling $n\cdot O=2tm>0$ and positive scaling of the three columns preserves its sign. At $h=0$ both squared lengths are $2+4t^2$ and $a\cdot b=4t^2$. The cap inequalities for the base hold strictly with $\sigma^2=2$. Continuity and finiteness give one positive rational $h$ for all triangles.
+
+\newpage
+{\Large\bfseries\color{navy}Placing the caps on the grid\par}\smallskip
+
+\par\medskip{\large\bfseries\color{navy}4\quad Simultaneous strict supports\par}
+
+Fix the grid first. On each triangle place the template by
+
+\[Q_\eta(z)=O+z_1 a+z_2 b+\eta z_3 n,\qquad n=a\times b,\quad \eta>0.\]
+
+Its determinant is $\eta\|n\|^2>0$. By decreasing $\eta$ the last column satisfies the height test on all triangles. For a template face with supporting normal $\nu$ and $\nu_3>0$ define
+
+\[D_\eta(\nu)=\eta\nu_1(b\times n)+\eta\nu_2(n\times a)+\nu_3 n.\]
+
+For any two template vertices $z,z'$ the exact identity
+
+\[D_\eta(\nu)\cdot(Q_\eta(z)-Q_\eta(z'))=\eta\|n\|^2\,\nu\cdot(z-z')\]
+
+preserves all incidences and strict inequalities inside that copy. At $\eta=0$ the normal becomes $\nu_3 n$ and the offset is $\nu_3 n\cdot O>0$. An interior vertex of any other cap now projects to a strict convex combination of its three corners. At least one of them lies strictly below our plane by Section 3. Shared corners are already covered by the same-copy calculation. All other points are strictly below the plane.
+
+Finitely many strict comparisons persist for a common sufficiently small positive rational $\eta$. The same separation at zero prevents the interior vertices of one copy from coinciding with vertices of another. Within each copy the map is injective. All vertices are rational. Normalize each supporting equation to $n_T\cdot x=1$ by dividing by its positive offset.
+
+\par\medskip{\large\bfseries\color{navy}A check on the order of choices\par}
+
+Even at $m=2$, fixing $0<\eta\le 2^{-65536}/4$ before $h$ can destroy support while all local cap tests pass. In the first chart take $O,U,V,X$ with weights $(0,1,0,1)$, $(0,0,1,1)$, $(0,0,0,2)$ and $(0,1,1,0)$. Use the template face with row indices $(0,1,8)$, starting at zero. Let $z_*$ be row 8, of height $Z>0$, and set $d_\eta=a\times(Q_\eta(z_*)-O)$.
+
+\[h=0\quad\Longrightarrow\quad d_\eta\cdot(X-O)=(4+16t^2)\eta Z=-d_\eta\cdot b>0.\]
+
+The two signs persist for arbitrarily small rational $h>0$. Hence the plane cuts through the hull. At zero the cross product has norm below four on every triangle, so all local bounds still hold nearby. This rules out that interchange of choices.
+
+\newpage
+{\Large\bfseries\color{navy}The boundary and the growth rate\par}\smallskip
+
+\par\medskip{\large\bfseries\color{navy}5\quad Why no facet is missing\par}
+
+Let $S$ be the union of all placed vertices and let $\mathcal F$ be the proposed triangles. Each contains an interior row of its own cap, so faces of different caps are distinct. Within a cap, injectivity and the template table distinguish the 137 faces. Every row occurs. Each non-rim edge occurs in another triangle of the same cap. Each rim edge occurs in a triangle on the other side by Section 3. These finite incidence tests on the template are checked in CapFaces.lean.
+
+For $T\in\mathcal F$ and $z\in T$, let $U$ be a neighbour across the opposite edge. In any representation $y=\sum_{v\in T} w_v v$ we have
+
+\[(n_T-n_U)\cdot y=w_z(1-n_U\cdot z),\qquad 1-n_U\cdot z>0.\]
+
+Thus the coefficients are unique. The three vectors form a basis, so the representation always exists. For $y\ne0$ maximize $M=n_T\cdot y$ over the list. All three weights are nonnegative and sum to $M>0$. Hence $y/M$ lies in the triangle. Applying this to opposite rays puts the origin in the hull. Every point satisfying all $n_T\cdot y\le1$ now lies in the hull, since $M\le1$ there. The converse follows from support.
+
+The origin satisfies all inequalities strictly. The boundary is covered by the listed triangles since equality for a support allows weight only on its three vertices. Each such vertex is extreme, being a corner of an exposed triangle. On any alleged additional facet choose a relative interior point outside the finitely many listed edges. It is interior to a listed triangle in its plane. The supporting planes, and hence the facets, must coincide.
+
+\par\medskip{\large\bfseries\color{navy}6\quad Proof of Theorem 1\par}
+
+We have $C=4m^2$ caps, no exterior and $F=137C$. Each common edge of different caps joins two rim vertices. Lemma 2 yields $p\ge C/2=2m^2$. For instance $m=2$ forces at least 8 pieces on 2,192 faces. Equality for the actual minimum is not asserted.
+
+Given $n\ge548$, choose $k\ge1$ with $548k^2\le n<548(k+1)^2$. Using one piece per face for the upper bound gives
+
+\[2k^2\le K(n)\le n,\qquad K(n)/n> (k/(k+1))^2/274.\]
+
+This proves the growth claim. The unrestricted convex class has the same order by inclusion and the same trivial upper bound. With $V$ vertices one has $F\le 2V-4$, with equality for our examples by Euler's formula. Thus the worst case is linear also in the vertex budget.
+
+\newpage
+{\Large\bfseries\color{navy}The fixed example and the original family\par}\smallskip
+
+\par\medskip{\large\bfseries\color{navy}7\quad Two bounds for stereographic grids\par}
+
+We record the original two results as a second route to the same obstruction. They use Barish's stereographic grid [5, AllAxes] instead of the tetrahedral grid. Let $N\ge 2^{91}$ be integral, $M=2N$, $H=2/N$. Map the square grid on $[-2,2]^2$ of step $H$ to the sphere by
+
+\[s(x,y)=(2x,2y,1-x^2-y^2)/(1+x^2+y^2).\]
+
+Take each square centre to $(1-H^3)$ times its image. Read the corners of the square counterclockwise. For each consecutive pair let $(a,b)$ be the vectors from this centre to their images. This gives four triangles. Place the same template using the centre as origin and third column $g(a\times b)$. Add the south pole and the images of $(\pm3,0),(0,\pm3)$ to close the hull. No subsequent squeeze is applied.
+
+\textbf{Proposition 3 (D(a)).} \emph{For Barish's fixed all-axis polytope with $N=2^{91}$ and $g=2^{-70000}$, every unfolding satisfies}
+
+\[p\ge 2M^2-2M+1,\qquad F=548M^2+4M+8\le275p.\]
+
+\textbf{Proposition 4 (D(b)).} \emph{For each $N\ge2^{91}$ choose $g=2^{-65537}H^6$. The resulting rational simplicial three-polytope has $V=274M^2+2M+6$ vertices and satisfies the same two bounds. At the initial size the gains differ, so these are distinct placements.}
+
+Proof with the formal geometric certificates. For the fixed example use the strict face list of [5]. For the variable grid the attached Parametric modules prove strict support for every cap, fan and polar triangle. Projections of the cap and fan triangles from the south pole cover the polar octagon. The ray argument from the south pole then proves that the listed half-spaces cut out the hull. The inward displacement and the choice of gain are both used in the support estimates. We make no claim about the necessity of this gain.
+
+For each cell separately take its own central axis in the local protection estimate at squeeze factor one. This map is the identity for every axis, so all $C=4M^2$ obstructions coexist. The cells contribute $137C$ faces. Four fans contribute $4M$ and the polar region eight. The vertex count is $(M+1)^2+M^2+5+68C$.
+
+There are $4M^2$ spokes and $2M(M+1)$ grid edges, including the boundary. Apply Lemma 2 with $r=1$. For $L=2M^2-2M+1$, we have $275L-F=2M^2-554M+267>0$ in this range and $L/F\to1/274$. Theorem 1 attains this coefficient as a lower bound at every size of its own sequence.
+
+\newpage
+{\Large\bfseries\color{navy}Scope and formal verification\par}\smallskip
+
+\par\medskip{\large\bfseries\color{navy}8\quad What the certificates establish\par}
+
+The formal development uses Lean 4.35.0-rc2. The fixed and variable stereographic constructions have separate geometric proofs. The tetrahedral route imports their common definition of a multi-piece development and the graph inequality. It never invokes either stereographic lower bound. The following are entry points for checking the statements.
+
+\begin{tabular}{@{}ll@{}}\toprule Statement & Lean declaration\\\midrule
+Tetrahedral family & \texttt{\small Short.tetrahedral\_family}\\
+Envelope and slope & \texttt{\small Short.linear, Short.eventual\_slope}\\
+Order of choices & \texttt{\small Short.RoofControl.fixed\_gain\_fails}\\
+Fixed and variable grids & \texttt{\small FewestNets.fewest\_nets\_master\_bundle}\\
+Original counts for each N & \texttt{\small FewestNets.Infinite.parametric\_family\_theorem}\\\bottomrule\end{tabular}
+
+In Lean the piece count is an upper budget. Empty labels are allowed. Nonempty pieces have to be connected, which is what gives the upper bound on components in Lemma 2. The theorems include $K(n)\le n$, $n<1096K(n)$ for $n\ge548$ and $a n\le b K(n)$ whenever $274a<b$ and $n\ge548(822a+1)^2$, for natural $a,b$. These integer inequalities imply the stated asymptotics.
+
+The bridge to simple polygons and the vertex-budget corollary are mathematical deductions in the text. No claim concerns cuts across faces, continuous collision-free motion, minimum cut length or manufacturing tolerance. The question of the best asymptotic coefficient remains open here.
+
+\textbf{Proof sources for this version}\quad\href{https://github.com/goodhao-research/pub-fewest-nets/tree/v2.0}{\texttt{github.com/goodhao-research/pub-fewest-nets} (v2.0)}
+
+\par\medskip{\large\bfseries\color{navy}References\par}
+
+{\small [1] E. D. Demaine and J. O'Rourke. \href{https://erikdemaine.org/papers/CCCG2003Open/paper.pdf#page=3}{\emph{Open Problems from CCCG 2003}}. CCCG 2004, Fewest Nets (PDF p. 3).\par}
+{\small [2] E. D. Demaine and J. O'Rourke. \href{https://assets.cambridge.org/97805218/57574/index/9780521857574_index.pdf#page=6}{\emph{Geometric Folding Algorithms. Linkages, Origami, Polyhedra}}. Cambridge University Press, 2007, Problem 22.1, p. 308.\par}
+{\small [3] V. Pinciu. \href{https://cccg.ca/proceedings/2007/01a4.pdf}{\emph{On the Fewest Nets Problem for Convex Polyhedra}}. CCCG 2007, Theorems 5--6.\par}
+{\small [4] E. D. Demaine, M. L. Demaine and D. Eppstein. \href{https://arxiv.org/pdf/2007.14525#page=6}{\emph{Acutely Triangulated, Stacked, and Very Ununfoldable Polyhedra}}. CCCG 2020, Theorem 5.1.\par}
+{\small [5] R. D. Barish. \href{https://github.com/RBarish-UTokyo/Durer-Counterexample-Lean4/tree/02aa6aaba14b1159a0e1bb9f40023bb4fba7ea71}{\emph{Durer-Counterexample-Lean4}}. 2026, commit 02aa6aa. FlatDurer/Coordinates, Forest/Main, AllAxes/Robust, Interfaces, Counting and Construction.\par}
+{\small [6] A. Akopyan. \href{https://github.com/akopjan/anti-duerer/blob/119f9dbc40a0bc3602e61f377d191ccace132bb1/AntiDurer/PatchBound.lean#L155-L198}{\emph{The Anti-Dürer Theorem}}. 2026, Lean 4, commit 119f9db. AntiDurer/PatchBound.lean, lines 155--198.\par}
+
+\end{document}

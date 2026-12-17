@@ -1,0 +1,14 @@
+Goodhao Research project permission notice
+
+Copyright (c) 2026 Zdenek Regner and Cyril Regner
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software, formal proofs, certificates, and associated documentation files,
+to deal in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies.
+
+Scope
+
+The grant above covers original project material. The sources in upstream/ and
+material adapted from them retain the Apache License 2.0 in upstream/LICENSE.
+See README.md for attribution and a list of adaptations.

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the preprint below."
+title: "An F/274 lower bound for edge unfoldings of convex polyhedra"
+authors:
+  - family-names: Regner
+    given-names: Cyril
+    affiliation: Goodhao Research
+version: "2.0"
+date-released: 2026-12-17
+repository-code: "https://github.com/goodhao-research/pub-fewest-nets"
+preferred-citation:
+  type: unpublished
+  title: "An F/274 lower bound for edge unfoldings of convex polyhedra"
+  authors:
+    - family-names: Regner
+      given-names: Cyril
+      affiliation: Goodhao Research
+  year: 2026
+  version: "2.0"
+  url: "https://github.com/goodhao-research/pub-fewest-nets/releases/tag/v2.0"
